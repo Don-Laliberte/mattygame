@@ -1,0 +1,120 @@
+## Automated playthroughs. Not included in the finished game.
+## Run with: ~/tools/renpy-8.6.2-sdk/renpy.sh ~/projects/mattygame test
+
+testsuite global:
+    before testcase:
+        $ _test.transition_timeout = 0.05
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu" timeout 30.0
+
+    ## Getting it right on each try gives the matching remark.
+    testcase quiz_tries:
+        parameter misses = [0, 1, 2, 3, 4, 5]
+        click "Play" until not screen "main_menu"
+        advance until screen "quiz" timeout 30.0
+        while eval (quiz_misses < misses):
+            click "Sleepwalker"
+            pause until eval (renpy.substitute(_last_say_what or "") == QUIZ_WRONG[quiz_misses - 1]) timeout 5.0
+            advance until screen "quiz" timeout 10.0
+        click "Spider man"
+        pause until eval (renpy.substitute(_last_say_what or "") == QUIZ_RIGHT[misses]) timeout 5.0
+        advance until "WELL ANYWAY" timeout 10.0
+
+    ## Six wrong answers end the game; Retry resets the quiz, Quit leaves.
+    testcase fake_friend:
+        click "Play" until not screen "main_menu"
+        advance until screen "quiz" timeout 30.0
+        while eval (quiz_misses < 5):
+            click "Sleepwalker"
+            pause 0.3
+            advance until screen "quiz" timeout 10.0
+        click "Sleepwalker"
+        pause until screen "fake_friend" timeout 5.0
+        pause 1.0
+        screenshot "30_fake_friend"
+        click "Retry"
+        pause until screen "quiz" timeout 5.0
+        assert eval (quiz_misses == 0)
+        while eval (quiz_misses < 5):
+            click "Sleepwalker"
+            pause 0.3
+            advance until screen "quiz" timeout 10.0
+        click "Sleepwalker"
+        pause until screen "fake_friend" timeout 5.0
+        click "Quit"
+        pause until screen "main_menu" timeout 10.0
+
+    testcase playthrough:
+        screenshot "00_title"
+        click "Play" until not screen "main_menu"
+        advance until "Augh- my neck" timeout 30.0
+        pause 1.0
+        screenshot "01_wake_up"
+        advance until "As he walks to the CSUS" timeout 30.0
+        pause 1.0
+        screenshot "02_csus"
+        advance until screen "quiz" timeout 30.0
+        pause 1.0
+        screenshot "03_quiz_hero"
+        click "Spider man"
+        advance until "AND he did that" timeout 30.0
+        pause 1.0
+        screenshot "04_lustful_sigh"
+        advance until screen "quiz" timeout 30.0
+        pause 1.0
+        screenshot "05_quiz_classes"
+        click "6"
+        pause until eval (renpy.substitute(_last_say_what or "") == QUIZ_RIGHT[0]) timeout 5.0
+        advance until "Professor Fraud gives Don a look" timeout 30.0
+        pause 1.0
+        screenshot "06_class"
+        advance until "They enter the building" timeout 30.0
+        pause 1.0
+        screenshot "07_booth"
+        advance until screen "quiz" timeout 30.0
+        click "Is it pink"
+        pause until eval ("AYO" in renpy.substitute(_last_say_what or "")) timeout 5.0
+        pause 1.0
+        screenshot "07b_pink_joke"
+        advance until screen "quiz" timeout 10.0
+        assert eval (quiz_misses == 0)
+        click "Red/Maroon"
+        pause until eval (renpy.substitute(_last_say_what or "") == QUIZ_RIGHT[0]) timeout 5.0
+        advance until "Matthew stares at Don" timeout 30.0
+        pause 1.0
+        screenshot "08_order"
+        advance until screen "quiz" timeout 30.0
+        click "Kinger"
+        pause until eval (renpy.substitute(_last_say_what or "") == QUIZ_RIGHT[0]) timeout 5.0
+        advance until "DON LALIBERTE" timeout 30.0
+        pause 1.0
+        screenshot "09_cyborg"
+        advance until "Are you alright" timeout 30.0
+        pause 1.0
+        screenshot "10_spiderman"
+        advance until "where is Matthew" timeout 30.0
+        pause 1.0
+        screenshot "11_entrance"
+        advance until eval (_last_say_what and "TO BE CONTINUED" in _last_say_what) timeout 30.0
+        advance until eval (_last_say_what and "Starring" in _last_say_what) timeout 30.0
+        pause 1.0
+        screenshot "12_credits"
+        advance until eval (_last_say_what and "Merry Christmas" in _last_say_what) timeout 30.0
+        advance until screen "main_menu" timeout 30.0
+
+    ## The opening message fades in, then the main menu appears.
+    testcase opening:
+        $ _test.transition_timeout = 5.0
+        run Start("splashscreen")
+        pause until eval (renpy.showing("opening_1")) timeout 10.0
+        pause until eval (renpy.showing("opening_3")) timeout 20.0
+        pause 2.0
+        screenshot "40_opening"
+        pause until screen "main_menu" timeout 20.0
+
+    ## One single click on Play must always start the game.
+    testcase play_button:
+        parameter n = list(range(5))
+        click "Play"
+        pause until not screen "main_menu" timeout 4.0

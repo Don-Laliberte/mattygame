@@ -1,0 +1,148 @@
+## Art and audio lookup.
+##
+## Art keeps the artist's file names and folders, so an updated drawing can be
+## copied straight over the old one. See ART_LIST.md for what is still needed.
+## Each image lists files in order of preference; the first one that exists is
+## used. If none exist you get a labelled placeholder (art) or silence (audio).
+
+init -10 python:
+
+    def find_file(folder, name, extensions):
+        for ext in extensions:
+            fn = "{}/{}.{}".format(folder, name, ext)
+            if renpy.loadable(fn):
+                return fn
+        return None
+
+    def find_art(*names):
+        for name in names:
+            fn = find_file("images", name, ("png", "webp", "jpg", "jpeg"))
+            if fn:
+                return fn
+        return None
+
+    def fill_screen(fn, yalign=0.5):
+        return Fixed(
+            Transform(fn, xysize=(1920, 1080), fit="cover", xalign=0.5, yalign=yalign),
+            xysize=(1920, 1080))
+
+    def background(names, label, color, yalign=0.5):
+        fn = find_art(*names)
+        if fn:
+            return fill_screen(fn, yalign)
+        return Fixed(
+            Solid(color),
+            Text(label, size=60, color="#ffffff66", xalign=0.5, ypos=40),
+            ## The file name only shows while developing, not in the finished game.
+            ConditionSwitch("config.developer", Text("placeholder: " + names[0] + ".png", size=26, color="#ffffff66", xalign=0.5, ypos=120), "True", Null()),
+            xysize=(1920, 1080))
+
+    ## The sprites are drawn on a 2048x2048 canvas with empty space around them.
+    ## These boxes (x, y, width, height) trim it. They are the same for every
+    ## expression, so faces don't jump around. Other image sizes are not trimmed.
+    CANVAS = (2048, 2048)
+    SPRITE_ZOOM = 0.6
+    MATTY_BOX = (600, 350, 1400, 1698)
+    JAYA_BOX = (64, 512, 1040, 1536)
+    XANNA_BOX = (1072, 688, 832, 1360)
+
+    def sprite(names, label, color, box):
+        fn = find_art(*names)
+        if not fn:
+            return Fixed(
+                Solid(color),
+                Text(label, size=44, textalign=0.5, xalign=0.5, ypos=150),
+                xysize=(440, 900))
+        if renpy.image_size(fn) == CANVAS:
+            return Transform(fn, crop=box, zoom=SPRITE_ZOOM)
+        return Transform(fn, ysize=1000, fit="contain")
+
+    def matty(*names):
+        return sprite(["sprites/matty/" + i for i in names], "MATTHEW", "#b03a3a", MATTY_BOX)
+
+    def jaya_art(name):
+        return sprite(["sprites/jaya/jaya_" + name], "JAYA", "#7a55c0", JAYA_BOX)
+
+    def xanna_art(name):
+        return sprite(["sprites/xanna/xanna_" + name], "XANNA", "#c79a2e", XANNA_BOX)
+
+    ## Button art, trimmed and scaled for the menu. Each picture is made once and
+    ## reused, so the buttons stay put when the menu refreshes.
+    _button_art = {}
+
+    def button_art(name, state="idle"):
+        key = (name, state)
+        if key not in _button_art:
+            fancy = find_art("buttons/" + name + "_fancy") if state == "hover" else None
+            art = Transform(fancy or find_art("buttons/" + name), crop=(0, 440, 2048, 872), zoom=0.17)
+            if state == "hover" and not fancy:
+                art = Transform(art, matrixcolor=BrightnessMatrix(0.12))
+            elif state == "insensitive":
+                art = Transform(art, alpha=0.4)
+            _button_art[key] = art
+        return _button_art[key]
+
+    def find_audio(name):
+        return find_file("audio", name, ("ogg", "opus", "mp3", "wav"))
+
+    def music(name):
+        """Loop a track. None, or a missing file, fades to silence."""
+        fn = name and find_audio("music_" + name)
+        if fn:
+            renpy.music.play(fn, fadeout=1.0, fadein=1.0, if_changed=True)
+        else:
+            renpy.music.stop(fadeout=1.0)
+
+    def sfx(name):
+        fn = find_audio("sfx_" + name)
+        if fn:
+            renpy.sound.play(fn)
+
+
+## Backgrounds
+image bg csus = background(["backgrounds/csus_room"], "CSUS ROOM", "#4f86a8")
+image bg class = background(["backgrounds/classroom"], "PROFESSOR FRAUD'S CLASS", "#7a6248")
+image bg rec booth = background(["backgrounds/rr_bar"], "WRECK ROOM", "#1b2145")
+image bg rec ceiling = background(["backgrounds/rr_ceiling"], "WRECK ROOM CEILING", "#1b2145", yalign=0.0)
+image fraud attack = background(["backgrounds/rr_ceiling_fraud"], "MONSTROUS PROFESSOR FRAUD", "#2f7a45", yalign=0.0)
+image don closeup = background(["backgrounds/don_background"], "DON", "#02103f", yalign=0.35)
+## The left side of rr_front, because someone is posing on the right.
+image bg rec front = background(["backgrounds/rr_front_cropped"], "WRECK ROOM ENTRANCE", "#1b2145")
+
+## Matthew
+image matthew talk = matty("matty_talk_direct")
+image matthew away = matty("matty_talk_indirect")
+image matthew blush = matty("matty_blush")
+image matthew blushtalk = matty("matty_blush_talk")
+image spiderman = sprite(["sprites/spiderman/spiderman"], "SPIDER MAN", "#8a1030", MATTY_BOX)
+
+## Xanna
+image xanna neutral = xanna_art("default")
+image xanna talk = xanna_art("talk")
+image xanna concerned = xanna_art("concerned")
+image xanna skeptic = xanna_art("skeptic")
+
+## Jaya
+image jaya neutral = jaya_art("default")
+image jaya direct = jaya_art("default_direct")
+image jaya talk = jaya_art("talk_direct")
+image jaya sparkle = jaya_art("talk_closedeyes")
+image jaya concerned = jaya_art("concerned")
+image jaya skeptic = jaya_art("skeptic")
+image jaya oopsie = jaya_art("oopsie")
+
+## Don's portrait beside his lines
+init python:
+    if find_art("backgrounds/don_background"):
+        renpy.image("side don", Transform(find_art("backgrounds/don_background"), xysize=(300, 300), offset=(24, -24)))
+
+## Main menu picture
+init -10 python:
+    def title_picture():
+        fn = find_art("backgrounds/title_screen")
+        if fn:
+            return fill_screen(fn)
+        return Fixed(
+            Transform(fill_screen(find_art("backgrounds/rr_bar2")), blur=12),
+            Transform(matty("matty_blush"), xalign=0.75, yalign=1.0),
+            xysize=(1920, 1080))
