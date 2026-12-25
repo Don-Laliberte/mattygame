@@ -135,7 +135,8 @@ style window:
     yalign gui.textbox_yalign
     ysize gui.textbox_height
 
-    background Image("gui/textbox.png", xalign=0.5, yalign=1.0)
+    ## Solid all the way across, because the sprites stand on it.
+    background Fixed(Solid("#1c1322"), Solid(gui.accent_color, ysize=4))
 
 style namebox:
     xpos gui.name_xpos
@@ -305,16 +306,16 @@ screen navigation():
         use art_button("load", _("Load"), ShowMenu("load"))
 
         if not main_menu:
-            textbutton _("History") action ShowMenu("history")
+            textbutton _("History") action ShowMenu("history") xoffset 24 top_padding 10 bottom_padding 17
 
-        textbutton _("Preferences") action ShowMenu("preferences")
+        use art_button("preferences", _("Preferences"), ShowMenu("preferences"))
 
         if main_menu:
-            textbutton _("About") action ShowMenu("about")
+            use art_button("about", _("About"), ShowMenu("about"))
         else:
-            textbutton _("Main Menu") action MainMenu()
+            textbutton _("Main Menu") action MainMenu() xoffset 24 top_padding 10 bottom_padding 17
 
-        textbutton _("Help") action ShowMenu("help")
+        use art_button("help", _("Help"), ShowMenu("help"))
 
         use art_button("quit", _("Quit"), Quit(confirm=not main_menu))
 

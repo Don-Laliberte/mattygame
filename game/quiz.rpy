@@ -1,29 +1,29 @@
 ## Pop quizzes. Start one from a chapter with:  call pop_quiz("hero")
 ##
-## Each entry: the question, the answers in order, and the correct answer
-## (spelled exactly as in the list). A quiz with no answers is skipped.
+## Each entry: the question, the answers in order, and the correct answers
+## (spelled exactly as in the list; there can be more than one). A quiz with no answers is skipped.
 
 define QUIZZES = {
     "hero": ("What is Matthew's favourite marvel hero?",
         ["Sleepwalker", "Spider man", "The x-men as one entity"],
-        "Spider man"),
+        ["Spider man"]),
 
     ## TODO: the script has no answers for this one yet, so the game skips it.
     "horror": ("What is Matthews favourite point and click Horror game?",
         [],
-        ""),
+        []),
 
     "classes": ("How many classes is Matthew in?",
         ["1", "2", "5", "6", "9", "6 but feels like he's in a million"],
-        "6"),
+        ["6"]),
 
     "colour": ("Whats Matthews Favourite colour?",
         ["Is it pink…?", "Pink", "Red/Maroon", "Green", "Blue", "Yellow"],
-        "Red/Maroon"),
+        ["Red/Maroon", "Pink"]),
 
     "tadc": ("Who is Matthews favourite TADC Character?",
         ["Kinger", "Ragatha", "Jax", "Orbman", "Pomni"],
-        "Kinger"),
+        ["Kinger"]),
 }
 
 ## Joke answers: they get their own reply and don't cost a try.
@@ -60,7 +60,8 @@ label pop_quiz(key):
     $ sfx("quiz")
 
 label .ask:
-    window hide
+    ## Keeps the text box up, so the sprites still have something to stand on.
+    window show
     call screen quiz(quiz_question, quiz_answers, len(QUIZ_WRONG) + 1 - quiz_misses)
     ## No rolling back to change an answer.
     $ renpy.block_rollback()
@@ -69,7 +70,7 @@ label .ask:
         quizmaster "[QUIZ_JOKES[_return]]" with vpunch
         jump .ask
 
-    if _return == quiz_correct:
+    if _return in quiz_correct:
         quizmaster "[QUIZ_RIGHT[quiz_misses]]"
         window auto
         return
@@ -79,6 +80,8 @@ label .ask:
         quizmaster "[QUIZ_WRONG[quiz_misses - 1]]" with hpunch
         jump .ask
 
+    ## Otherwise the text box would cover Retry and Quit.
+    window hide
     call screen fake_friend with dissolve
     if _return == "retry":
         $ quiz_misses = 0
@@ -88,6 +91,7 @@ label .ask:
 
 screen quiz(question, answers, tries):
     modal True
+    zorder 1
     add "#1a1020b0"
 
     frame:

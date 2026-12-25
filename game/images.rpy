@@ -41,24 +41,26 @@ init -10 python:
     ## These boxes (x, y, width, height) trim it. They are the same for every
     ## expression, so faces don't jump around. Other image sizes are not trimmed.
     CANVAS = (2048, 2048)
-    SPRITE_ZOOM = 0.6
+    ## Sized so the tallest sprite (Matty) fits above the text box.
+    SPRITE_ZOOM = 0.46
     MATTY_BOX = (600, 350, 1400, 1698)
     JAYA_BOX = (64, 512, 1040, 1536)
     XANNA_BOX = (1072, 688, 832, 1360)
+    DON_BOX = (410, 327, 1013, 1135)
 
-    def sprite(names, label, color, box):
+    def sprite(names, label, color, box, zoom=SPRITE_ZOOM):
         fn = find_art(*names)
         if not fn:
             return Fixed(
                 Solid(color),
                 Text(label, size=44, textalign=0.5, xalign=0.5, ypos=150),
-                xysize=(440, 900))
+                xysize=(440, 700))
         if renpy.image_size(fn) == CANVAS:
-            return Transform(fn, crop=box, zoom=SPRITE_ZOOM)
-        return Transform(fn, ysize=1000, fit="contain")
+            return Transform(fn, crop=box, zoom=zoom)
+        return Transform(fn, ysize=780, fit="contain")
 
-    def matty(*names):
-        return sprite(["sprites/matty/" + i for i in names], "MATTHEW", "#b03a3a", MATTY_BOX)
+    def matty(*names, **kwargs):
+        return sprite(["sprites/matty/" + i for i in names], "MATTHEW", "#b03a3a", MATTY_BOX, **kwargs)
 
     def jaya_art(name):
         return sprite(["sprites/jaya/jaya_" + name], "JAYA", "#7a55c0", JAYA_BOX)
@@ -74,7 +76,7 @@ init -10 python:
         key = (name, state)
         if key not in _button_art:
             fancy = find_art("buttons/" + name + "_fancy") if state == "hover" else None
-            art = Transform(fancy or find_art("buttons/" + name), crop=(0, 440, 2048, 872), zoom=0.17)
+            art = Transform(fancy or find_art("buttons/" + name), crop=(0, 440, 2048, 872), zoom=0.15)
             if state == "hover" and not fancy:
                 art = Transform(art, matrixcolor=BrightnessMatrix(0.12))
             elif state == "insensitive":
@@ -99,12 +101,22 @@ init -10 python:
             renpy.sound.play(fn)
 
 
+## Where sprites stand: one on each side, resting on top of the text box.
+transform stage_left:
+    xanchor 0.5 xpos 0.2
+    yanchor 1.0 ypos config.screen_height - gui.textbox_height
+
+transform stage_right:
+    xanchor 0.5 xpos 0.8
+    yanchor 1.0 ypos config.screen_height - gui.textbox_height
+
 ## Backgrounds
-image bg csus = background(["backgrounds/csus_room"], "CSUS ROOM", "#4f86a8")
+image bg csus = background(["backgrounds/csus_room"], "CSUS ROOM", "#4f86a8", yalign=0.4)
 image bg class = background(["backgrounds/classroom"], "PROFESSOR FRAUD'S CLASS", "#7a6248")
 image bg rec booth = background(["backgrounds/rr_bar"], "WRECK ROOM", "#1b2145")
 image bg rec ceiling = background(["backgrounds/rr_ceiling"], "WRECK ROOM CEILING", "#1b2145", yalign=0.0)
 image fraud attack = background(["backgrounds/rr_ceiling_fraud"], "MONSTROUS PROFESSOR FRAUD", "#2f7a45", yalign=0.0)
+image spiderman rescue = background(["backgrounds/rr_spiderman"], "SPIDER MAN", "#8a1030", yalign=0.0)
 image don closeup = background(["backgrounds/don_background"], "DON", "#02103f", yalign=0.35)
 ## The left side of rr_front, because someone is posing on the right.
 image bg rec front = background(["backgrounds/rr_front_cropped"], "WRECK ROOM ENTRANCE", "#1b2145")
@@ -114,7 +126,6 @@ image matthew talk = matty("matty_talk_direct")
 image matthew away = matty("matty_talk_indirect")
 image matthew blush = matty("matty_blush")
 image matthew blushtalk = matty("matty_blush_talk")
-image spiderman = sprite(["sprites/spiderman/spiderman"], "SPIDER MAN", "#8a1030", MATTY_BOX)
 
 ## Xanna
 image xanna neutral = xanna_art("default")
@@ -133,8 +144,8 @@ image jaya oopsie = jaya_art("oopsie")
 
 ## Don's portrait beside his lines
 init python:
-    if find_art("backgrounds/don_background"):
-        renpy.image("side don", Transform(find_art("backgrounds/don_background"), xysize=(300, 300), offset=(24, -24)))
+    if find_art("sprites/don/don_portrait"):
+        renpy.image("side don", Transform(find_art("sprites/don/don_portrait"), crop=DON_BOX, zoom=0.26, offset=(56, -4)))
 
 ## Main menu picture
 init -10 python:
@@ -144,5 +155,5 @@ init -10 python:
             return fill_screen(fn)
         return Fixed(
             Transform(fill_screen(find_art("backgrounds/rr_bar2")), blur=12),
-            Transform(matty("matty_blush"), xalign=0.75, yalign=1.0),
+            Transform(matty("matty_blush", zoom=0.6), xalign=0.75, yalign=1.0),
             xysize=(1920, 1080))

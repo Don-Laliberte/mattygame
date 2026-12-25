@@ -9,7 +9,7 @@ label ch01_csus_room:
     scene bg csus with fade
     don_think "Sigh. Just another lonely day as a soft alpha male, heh…"
     $ music("romance")
-    show matthew away at right with dissolve
+    show matthew away at stage_right with dissolve
     "As he walks to the CSUS room, he can't help but feel an overwhelming rush of arousal… and sure enough, when he turns the corner, his fated mate, Mateo Rojas is sitting in the far left corner of the table."
     show matthew talk
     matthew "Oh hey, Don!"
@@ -22,7 +22,7 @@ label ch01_csus_room:
     $ music("campus")
     unknown "HI DON HI MATTHEW" with hpunch
     "Don feels a poke on both sides of his rib cage, causing him to squeal like a little kawaii anime girl."
-    show jaya sparkle at left with moveinleft
+    show jaya sparkle at stage_left with moveinleft
     don "GYAH!!! Oh my god, Jaya you scared me!" with vpunch
     show jaya oopsie
     jaya "oops."

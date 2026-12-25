@@ -20,7 +20,7 @@ label ch02_frauds_class:
     centered "{size=90}BELL RINGS{/size}" with hpunch
     $ music("campus")
     don_think "man… I really miss my dearest pookie bear. I wish I could see him some-"
-    show jaya talk at left with vpunch
+    show jaya talk at stage_left with vpunch
     jaya "Hey, Don!"
     show jaya direct
     "Despite having a presence that is hard to ignore, Jaya seemingly appears out of thin air next to you."

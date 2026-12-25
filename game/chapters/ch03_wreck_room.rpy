@@ -3,10 +3,13 @@ label ch03_wreck_room:
     $ music("wreckroom")
     centered "{size=70}{b}THEY GO TO THE WRECK ROOM{/b}{/size}"
 
+    ## The box stays up during the fade, under the sprites.
+    window show
     scene bg rec booth
-    show jaya neutral at left
-    show xanna neutral at right
+    show jaya neutral at stage_left
+    show xanna neutral at stage_right
     with fade
+    window auto
     ## One long paragraph in the script, split so it fits the text box.
     "They enter the building and are seated in a booth not far from the bar. Don gets a whiff of the pheromones that Matthew, his omega mate, is unfettering. It makes it hard to control his desires."
     "He has somewhat mastered the art of tranquility in attempts to make sure his member from standing full salute every time he’s remotely close to Matthew."
@@ -17,20 +20,26 @@ label ch03_wreck_room:
     call pop_quiz("colour")
 
     $ music("wreckroom")
-    show matthew talk at center behind jaya, xanna with dissolve
+    ## One sprite per side: Matthew and Xanna take turns on the right.
+    hide xanna
+    show matthew talk at stage_right
+    with dissolve
     matthew "This is such a strange group of people"
-    show xanna talk
+    hide matthew
+    show xanna talk at stage_right
+    with dissolve
     xanna "Anyone who is a friend of yours is strange in general, Matty"
     show xanna neutral
     show jaya sparkle
     jaya "OOOOOOOO DON’T HURT EM XANNA"
     show jaya neutral
-    show matthew away
+    hide xanna
+    show matthew away at stage_right
+    with dissolve
     matthew "Haha, alright well can I start you guys off with any drinks?"
     don "How about a sip of you, you tall glass of water *wink*"
     show matthew talk
     show jaya oopsie
-    show xanna skeptic
     "Matthew stares at Don for a moment with mouth open as if about to say something and then turns to Jaya and Xanna, awaiting their orders."
 
     call pop_quiz("tadc")

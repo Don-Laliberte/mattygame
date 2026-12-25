@@ -260,7 +260,8 @@ define gui.notify_ypos = 68
 define gui.choice_spacing = 33
 
 ## Buttons in the navigation section of the main and game menus.
-define gui.navigation_spacing = 6
+## Negative because the drawn buttons have empty space around them.
+define gui.navigation_spacing = -20
 
 ## Controls the amount of spacing between preferences.
 define gui.pref_spacing = 15

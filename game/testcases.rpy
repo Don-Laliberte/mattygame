@@ -45,6 +45,18 @@ testsuite global:
         click "Quit"
         pause until screen "main_menu" timeout 10.0
 
+    ## His favourite colour varies, so both answers are right.
+    testcase colour:
+        parameter answer = ["Red/Maroon", "Pink"]
+        run Start("ch03_wreck_room")
+        advance until screen "quiz" timeout 30.0
+        if eval (answer == "Pink"):
+            click "Pink"
+        else:
+            click "Red/Maroon"
+        pause until eval (renpy.substitute(_last_say_what or "") == QUIZ_RIGHT[0]) timeout 5.0
+        assert eval (quiz_misses == 0)
+
     testcase playthrough:
         screenshot "00_title"
         click "Play" until not screen "main_menu"
@@ -54,6 +66,9 @@ testsuite global:
         advance until "As he walks to the CSUS" timeout 30.0
         pause 1.0
         screenshot "02_csus"
+        advance until "H-hey, Matty" timeout 30.0
+        pause 1.0
+        screenshot "02b_don_portrait"
         advance until screen "quiz" timeout 30.0
         pause 1.0
         screenshot "03_quiz_hero"
@@ -72,6 +87,12 @@ testsuite global:
         advance until "They enter the building" timeout 30.0
         pause 1.0
         screenshot "07_booth"
+        run ShowMenu("preferences")
+        pause until screen "preferences" timeout 5.0
+        pause 1.0
+        screenshot "20_game_menu"
+        click "Resume"
+        pause until not screen "preferences" timeout 5.0
         advance until screen "quiz" timeout 30.0
         click "Is it pink"
         pause until eval ("AYO" in renpy.substitute(_last_say_what or "")) timeout 5.0
@@ -81,6 +102,9 @@ testsuite global:
         assert eval (quiz_misses == 0)
         click "Red/Maroon"
         pause until eval (renpy.substitute(_last_say_what or "") == QUIZ_RIGHT[0]) timeout 5.0
+        advance until "Anyone who is a friend" timeout 30.0
+        pause 1.0
+        screenshot "07c_xanna"
         advance until "Matthew stares at Don" timeout 30.0
         pause 1.0
         screenshot "08_order"

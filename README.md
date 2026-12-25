@@ -12,6 +12,10 @@ A Ren'Py visual novel. Christmas present for Matthew. Follows "The GAME V2.md".
 - **Credits and Christmas message:** `game/chapters/ch99_ending.rpy`
 - **Art and audio:** `ART_LIST.md`
 
+## Sprite layout
+One sprite per side, standing on the text box: `show jaya talk at stage_left`, `show xanna talk at stage_right`.
+To swap someone, `hide` them first. Don is only the portrait beside his lines.
+
 ## Add a chapter
 1. Create `game/chapters/ch05_name.rpy`:
 

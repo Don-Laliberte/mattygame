@@ -1,9 +1,12 @@
 label ch04_climax:
     ## Matthew has gone back to the bar.
+    ## The box stays up during the fade, under the sprites.
+    window show
     scene bg rec booth
-    show jaya neutral at left
-    show xanna neutral at right
+    show jaya neutral at stage_left
+    show xanna neutral at stage_right
     with dissolve
+    window auto
     $ music(None)
     don "Hey, what's that noise?"
     $ sfx("rumble")
@@ -23,11 +26,7 @@ label ch04_climax:
 
     scene black with dissolve
     "Don shuts his eyes and braces for impact, but is instead met with groaning, and opens his eyes to be greeted with a fat ass in his face, a fat ass that is all too familiar…"
-    scene fraud attack
-    ## Only shown once there is a drawing; Matty's face would spoil the secret.
-    if find_art("sprites/spiderman/spiderman"):
-        show spiderman at left
-    with dissolve
+    scene spiderman rescue with dissolve
     spiderman "Are you alright?"
     don "I… yes I am. Ma-"
     don_think "That scent… its unmistakable…"
@@ -36,8 +35,8 @@ label ch04_climax:
 
     scene bg rec front with fade
     "Don runs to find safety behind the booth where he was seated and makes his way to the entrance of the Wreck room. There he is met with Xanna and Jaya."
-    show jaya concerned at left
-    show xanna concerned at right
+    show jaya concerned at stage_left
+    show xanna concerned at stage_right
     with dissolve
     xanna "{size=-6}{i}(where is Matthew? He was just at the bar.){/i}{/size}"
     show xanna neutral
@@ -47,10 +46,13 @@ label ch04_climax:
 
     scene black with fade
     centered "{size=60}5 minuets pass{/size}"
+    ## The box stays up during the fade, under the sprites.
+    window show
     scene bg rec front
-    show jaya concerned at left
-    show xanna neutral at right
+    show jaya concerned at stage_left
+    show xanna neutral at stage_right
     with fade
+    window auto
     jaya "I still don’t see Matthew."
     show jaya skeptic
     show xanna concerned
