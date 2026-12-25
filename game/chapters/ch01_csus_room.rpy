@@ -2,14 +2,22 @@ label ch01_csus_room:
     scene don closeup with fade
     $ music("campus")
     don_closeup "Augh- my neck hurts."
-    "Don wakes up at around 10am, involuntarily and decides to get ready for school."
-    scene black with dissolve
+    scene bg don room with dissolve
+    "Don wakes up at around 10am, involuntarily…"
+    scene bg don bathroom with dissolve
+    "…and decides to get ready for school."
+    scene bg walkway with fade
     "(Teleport to school)"
 
-    scene bg csus with fade
+    scene bg mathsci with fade
     don_think "Sigh. Just another lonely day as a soft alpha male, heh…"
     $ music("romance")
-    show matthew away at stage_right with dissolve
+    ## The box stays up during the fade, under the sprites.
+    window show
+    scene bg csus
+    show matthew away at stage_right
+    with fade
+    window auto
     "As he walks to the CSUS room, he can't help but feel an overwhelming rush of arousal… and sure enough, when he turns the corner, his fated mate, Mateo Rojas is sitting in the far left corner of the table."
     show matthew talk
     matthew "Oh hey, Don!"

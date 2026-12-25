@@ -1,5 +1,5 @@
 label ch02_frauds_class:
-    scene black with fade
+    scene bg library with fade
     centered "{size=60}TIME SKIP TO PROFESSOR FRAUDS CLASS{/size}"
     $ music("class")
     scene bg class with fade
@@ -19,6 +19,7 @@ label ch02_frauds_class:
     $ sfx("bell")
     centered "{size=90}BELL RINGS{/size}" with hpunch
     $ music("campus")
+    scene bg hallway with fade
     don_think "man… I really miss my dearest pookie bear. I wish I could see him some-"
     show jaya talk at stage_left with vpunch
     jaya "Hey, Don!"

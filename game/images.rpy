@@ -111,13 +111,24 @@ transform stage_right:
     yanchor 1.0 ypos config.screen_height - gui.textbox_height
 
 ## Backgrounds
+image bg don room = background(["backgrounds/dons_room"], "DON'S ROOM", "#5a5346", yalign=0.05)
+image bg don bathroom = background(["backgrounds/dons_bathroom"], "DON'S BATHROOM", "#8a8070", yalign=0.8)
+image bg walkway = background(["backgrounds/outside_csus2"], "WALKWAY", "#4a5560", yalign=0.66)
+image bg mathsci = background(["backgrounds/outside_csus"], "MATH SCIENCE", "#4a4540", yalign=0.46)
+image bg hallway = background(["backgrounds/some_hallway"], "HALLWAY", "#8a8f94")
+## Darkened, because big white text goes on top.
+image bg library = Transform(background(["backgrounds/library"], "LIBRARY", "#5a6068", yalign=0.2), matrixcolor=TintMatrix("#777"))
 image bg csus = background(["backgrounds/csus_room"], "CSUS ROOM", "#4f86a8", yalign=0.4)
 image bg class = background(["backgrounds/classroom"], "PROFESSOR FRAUD'S CLASS", "#7a6248")
 image bg rec booth = background(["backgrounds/rr_bar"], "WRECK ROOM", "#1b2145")
 image bg rec ceiling = background(["backgrounds/rr_ceiling"], "WRECK ROOM CEILING", "#1b2145", yalign=0.0)
 image fraud attack = background(["backgrounds/rr_ceiling_fraud"], "MONSTROUS PROFESSOR FRAUD", "#2f7a45", yalign=0.0)
 image spiderman rescue = background(["backgrounds/rr_spiderman"], "SPIDER MAN", "#8a1030", yalign=0.0)
-image don closeup = background(["backgrounds/don_background"], "DON", "#02103f", yalign=0.35)
+## Scaled so his face fits above the text box; the navy matches the drawing.
+image don closeup = Fixed(
+    Solid("#041241"),
+    Transform("images/backgrounds/don_background.png", crop=(0, 186, 2048, 1862), zoom=0.58, xalign=1.0),
+    xysize=(1920, 1080))
 ## The left side of rr_front, because someone is posing on the right.
 image bg rec front = background(["backgrounds/rr_front_cropped"], "WRECK ROOM ENTRANCE", "#1b2145")
 
@@ -151,6 +162,13 @@ init python:
 init -10 python:
     def title_picture():
         fn = find_art("backgrounds/title_screen")
+        if fn and renpy.image_size(fn) == (2160, 2880):
+            ## A tall group photo: cropped so every face fits beside the menu,
+            ## with a blurred copy filling the rest.
+            return Fixed(
+                Transform(fill_screen(fn), blur=24, matrixcolor=BrightnessMatrix(-0.15)),
+                Transform(fn, crop=(0, 350, 2160, 1925), ysize=1080, fit="contain", xpos=420),
+                xysize=(1920, 1080))
         if fn:
             return fill_screen(fn)
         return Fixed(

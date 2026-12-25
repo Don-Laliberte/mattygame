@@ -63,6 +63,18 @@ testsuite global:
         advance until "Augh- my neck" timeout 30.0
         pause 1.0
         screenshot "01_wake_up"
+        advance until "Don wakes up" timeout 5.0
+        pause 1.0
+        screenshot "01b_room"
+        advance until "get ready for school" timeout 5.0
+        pause 1.0
+        screenshot "01c_bathroom"
+        advance until "Teleport" timeout 5.0
+        pause 1.0
+        screenshot "01d_walkway"
+        advance until "Just another lonely" timeout 5.0
+        pause 1.0
+        screenshot "01e_mathsci"
         advance until "As he walks to the CSUS" timeout 30.0
         pause 1.0
         screenshot "02_csus"
@@ -76,6 +88,9 @@ testsuite global:
         advance until "AND he did that" timeout 30.0
         pause 1.0
         screenshot "04_lustful_sigh"
+        advance until eval (_last_say_what and "TIME SKIP" in _last_say_what) timeout 30.0
+        pause 1.0
+        screenshot "04b_library"
         advance until screen "quiz" timeout 30.0
         pause 1.0
         screenshot "05_quiz_classes"
@@ -84,6 +99,9 @@ testsuite global:
         advance until "Professor Fraud gives Don a look" timeout 30.0
         pause 1.0
         screenshot "06_class"
+        advance until "Despite having a presence" timeout 30.0
+        pause 1.0
+        screenshot "06b_hallway"
         advance until "They enter the building" timeout 30.0
         pause 1.0
         screenshot "07_booth"
