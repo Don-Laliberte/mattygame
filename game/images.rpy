@@ -5,6 +5,18 @@
 ## Each image lists files in order of preference; the first one that exists is
 ## used. If none exist you get a labelled placeholder (art) or silence (audio).
 
+## Which track plays in which scene: game/audio/music_<track>. To use a different
+## one, change its name here. If you add a track, credit it in ch99_ending.rpy.
+define -20 scene_music = {
+    "title": "fairy_lights",
+    "campus": "baby_bear",
+    "romance": "dirty_sexy_sax",
+    "class": "baby_bear",
+    "wreckroom": "look_on_the_bright_side",
+    "fight": "gaming_fight",
+    "credits": "baby_bear",
+}
+
 init -10 python:
 
     def find_file(folder, name, extensions):
@@ -89,14 +101,17 @@ init -10 python:
         return _button_art[key]
 
     def find_audio(name):
-        return find_file("audio", name, ("ogg", "opus", "mp3", "wav"))
+        return find_file("audio", name, ("ogg", "opus", "mp3", "flac", "wav"))
 
     def has_audio(prefix):
         return any(fn.startswith("audio/" + prefix) for fn in renpy.list_files())
 
+    def scene_track(name):
+        return find_audio("music_" + scene_music[name])
+
     def music(name):
-        """Loop a track. None, or a missing file, fades to silence."""
-        fn = name and find_audio("music_" + name)
+        """Loop a scene's track. None, or a missing file, fades to silence."""
+        fn = name and scene_track(name)
         if fn:
             renpy.music.play(fn, fadeout=1.0, fadein=1.0, if_changed=True)
         else:

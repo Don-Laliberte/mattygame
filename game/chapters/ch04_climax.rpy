@@ -44,6 +44,7 @@ label ch04_climax:
     show jaya skeptic
     don "{size=-6}{i}(Maybe he's making his way out the back door. Come on, let's get outside.){/i}{/size}"
 
+    $ music(None)
     scene black with fade
     centered "{size=60}5 minutes pass{/size}"
     scene bg rec front with fade

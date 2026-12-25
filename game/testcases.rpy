@@ -1,5 +1,6 @@
 ## Automated playthroughs. Not included in the finished game.
-## Run with: ~/tools/renpy-8.6.2-sdk/renpy.sh ~/projects/mattygame test
+## Run with: SDL_AUDIODRIVER=dummy ~/tools/renpy-8.6.2-sdk/renpy.sh ~/projects/mattygame test
+## The dummy audio driver lets the music checks pass on a machine without sound.
 
 testsuite global:
     before testcase:
@@ -61,6 +62,8 @@ testsuite global:
         assert eval (quiz_misses == 0)
 
     testcase playthrough:
+        pause 2.0
+        assert eval (renpy.music.get_playing() == scene_track("title"))
         screenshot "00_title"
         click "Play" until not screen "main_menu"
         advance until "Augh- my neck" timeout 30.0
@@ -79,7 +82,8 @@ testsuite global:
         pause 1.0
         screenshot "01e_mathsci"
         advance until "As he walks to the CSUS" timeout 30.0
-        pause 1.0
+        pause 2.0
+        assert eval (renpy.music.get_playing() == scene_track("romance"))
         screenshot "02_csus"
         advance until "H-hey, Matty" timeout 30.0
         pause 1.0
@@ -89,7 +93,8 @@ testsuite global:
         screenshot "03_quiz_hero"
         click "Spider Man"
         advance until "AND he did that" timeout 30.0
-        pause 1.0
+        pause 2.0
+        assert eval (renpy.music.get_playing() == scene_track("campus"))
         screenshot "04_lustful_sigh"
         advance until eval (_last_say_what and "TIME SKIP" in _last_say_what) timeout 30.0
         pause 1.0
@@ -100,7 +105,8 @@ testsuite global:
         click "6"
         pause until eval (renpy.substitute(_last_say_what or "") == QUIZ_RIGHT[0]) timeout 5.0
         advance until "Professor Fraud gives Don a look" timeout 30.0
-        pause 1.0
+        pause 2.0
+        assert eval (renpy.music.get_playing() == scene_track("class"))
         screenshot "06_class"
         advance until "Despite having a presence" timeout 30.0
         pause 1.0
@@ -127,13 +133,15 @@ testsuite global:
         pause 1.0
         screenshot "07c_xanna"
         advance until "Matthew stares at Don" timeout 30.0
-        pause 1.0
+        pause 2.0
+        assert eval (renpy.music.get_playing() == scene_track("wreckroom"))
         screenshot "08_order"
         advance until screen "quiz" timeout 30.0
         click "Kinger"
         pause until eval (renpy.substitute(_last_say_what or "") == QUIZ_RIGHT[0]) timeout 5.0
         advance until "DON LALIBERTE" timeout 30.0
-        pause 1.0
+        pause 2.0
+        assert eval (renpy.music.get_playing() == scene_track("fight"))
         screenshot "09_cyborg"
         advance until "Are you alright" timeout 30.0
         pause 1.0
@@ -141,10 +149,17 @@ testsuite global:
         advance until "Where is Matthew" timeout 30.0
         pause 1.0
         screenshot "11_entrance"
+        advance until "still don't see Matthew" timeout 30.0
+        pause 2.0
+        assert eval (renpy.music.get_playing() is None)
         advance until eval (_last_say_what and "TO BE CONTINUED" in _last_say_what) timeout 30.0
         advance until eval (_last_say_what and "Starring" in _last_say_what) timeout 30.0
         pause 1.0
+        assert eval (renpy.music.get_playing() == scene_track("credits"))
         screenshot "12_credits"
+        advance until eval (_last_say_what and "congusbongus" in _last_say_what) timeout 10.0
+        pause 1.0
+        screenshot "12b_music_credits"
         advance until eval (_last_say_what and "Merry Christmas" in _last_say_what) timeout 30.0
         advance until screen "main_menu" timeout 30.0
 

@@ -30,7 +30,7 @@ To swap someone, `hide` them first. Don is only the portrait beside his lines.
 ## Test and build
     cd ~/tools/renpy-8.6.2-sdk
     ./renpy.sh ~/projects/mattygame lint --error-code
-    ./renpy.sh ~/projects/mattygame test --overwrite-screenshots
+    SDL_AUDIODRIVER=dummy ./renpy.sh ~/projects/mattygame test --overwrite-screenshots
     ./renpy.sh launcher distribute ~/projects/mattygame --package pc --destination ~/projects/mattygame/dist
 
 The zip in `dist/` runs on Windows: unzip it, then open `AMattyTDChristmas.exe`.

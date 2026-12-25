@@ -18,10 +18,19 @@ Backgrounds: landscape, ideally 1920x1080. Other shapes get their edges cropped.
 `outside_csus2` and `library` have strangers' faces blurred. Blur them again if you replace the photos.
 `rr_bar_sat` and `rr_spidermans_ass` are not used.
 
-## Optional audio
-Put these in `game/audio/`. `.ogg`, `.opus`, `.mp3` and `.wav` work.
+## Music
+Tracks are `game/audio/music_<track>`. `.ogg`, `.opus`, `.mp3`, `.flac` and `.wav` work.
+`scene_music` at the top of `game/images.rpy` picks the track for each scene.
 
-- Looping music: `music_campus`, `music_romance`, `music_class`, `music_wreckroom`, `music_fight`
-- Sound effects: `sfx_quiz`, `sfx_bell`, `sfx_rumble`, `sfx_crash`
+| Track | Scenes | Author and licence |
+|---|---|---|
+| [Fairy Lights (Troubadour)](https://opengameart.org/content/fairy-lights-troubadour) | Title | glitchart, troubadour, CC0 |
+| [Baby Bear](https://opengameart.org/content/baby-bear) | Campus, class, credits | congusbongus, CC BY 4.0 |
+| [Dirty Sexy Sax](https://opengameart.org/content/dirty-sexy-sax) | Romance | 3xBlast, CC BY-SA 3.0 |
+| [Look on the Bright Side](https://opengameart.org/content/look-on-the-bright-side) | Wreck Room | Purrple Cat, CC BY 4.0 |
+| [Gaming Fight](https://opengameart.org/content/gaming-fight-combat-boss-loop) | Fight | CHAKRA (MELORAW), CC BY 4.0 |
 
-The music and sound volume sliders stay hidden until there is a file of that kind.
+## Optional sound effects
+Also in `game/audio/`: `sfx_quiz`, `sfx_bell`, `sfx_rumble`, `sfx_crash`
+
+The sound volume slider stays hidden until there is a sound effect.
