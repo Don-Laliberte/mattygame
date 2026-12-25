@@ -76,16 +76,23 @@ init -10 python:
         key = (name, state)
         if key not in _button_art:
             fancy = find_art("buttons/" + name + "_fancy") if state == "hover" else None
-            art = Transform(fancy or find_art("buttons/" + name), crop=(0, 440, 2048, 872), zoom=0.15)
+            ## One Transform only: wrapping it in a second one to add an effect
+            ## makes the button invisible.
+            effect = {}
             if state == "hover" and not fancy:
-                art = Transform(art, matrixcolor=BrightnessMatrix(0.12))
+                effect["matrixcolor"] = BrightnessMatrix(0.12)
             elif state == "insensitive":
-                art = Transform(art, alpha=0.4)
-            _button_art[key] = art
+                effect["alpha"] = 0.4
+            _button_art[key] = Transform(
+                fancy or find_art("buttons/" + name),
+                crop=(0, 440, 2048, 872), zoom=0.15, **effect)
         return _button_art[key]
 
     def find_audio(name):
         return find_file("audio", name, ("ogg", "opus", "mp3", "wav"))
+
+    def has_audio(prefix):
+        return any(fn.startswith("audio/" + prefix) for fn in renpy.list_files())
 
     def music(name):
         """Loop a track. None, or a missing file, fades to silence."""

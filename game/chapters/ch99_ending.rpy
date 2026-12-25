@@ -1,4 +1,4 @@
-## The script stops at Xanna's "Theres no way". Everything here is ADDED: a
+## The script stops at Xanna's "There's no way". Everything here is ADDED: a
 ## "to be continued" card and the credits. New scenes go in their own chapter
 ## before this one.
 

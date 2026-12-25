@@ -7,7 +7,8 @@ Art lives in `game/images/`, using the artist's own file names. To update a draw
 
 | File | What it shows | Until then the game uses |
 |---|---|---|
-| `buttons/play_fancy` | Hover version of Play | A brighter Play |
+| `buttons/play_fancy` | Hover version of Play | Assembled from the other buttons |
+| `buttons/retry`, `history`, `main_menu`, `return` (and `_fancy`) | Buttons | Assembled from the other buttons |
 
 Sprites: same 2048x2048 transparent canvas as the current ones.
 Don's portrait beside his lines is `sprites/don/don_portrait`.
@@ -22,3 +23,5 @@ Put these in `game/audio/`. `.ogg`, `.opus`, `.mp3` and `.wav` work.
 
 - Looping music: `music_campus`, `music_romance`, `music_class`, `music_wreckroom`, `music_fight`
 - Sound effects: `sfx_quiz`, `sfx_bell`, `sfx_rumble`, `sfx_crash`
+
+The music and sound volume sliders stay hidden until there is a file of that kind.

@@ -4,12 +4,12 @@
 ## (spelled exactly as in the list; there can be more than one). A quiz with no answers is skipped.
 
 define QUIZZES = {
-    "hero": ("What is Matthew's favourite marvel hero?",
-        ["Sleepwalker", "Spider man", "The x-men as one entity"],
-        ["Spider man"]),
+    "hero": ("What is Matthew's favourite Marvel hero?",
+        ["Sleepwalker", "Spider Man", "The X-Men as one entity"],
+        ["Spider Man"]),
 
     ## TODO: the script has no answers for this one yet, so the game skips it.
-    "horror": ("What is Matthews favourite point and click Horror game?",
+    "horror": ("What is Matthew's favourite point-and-click horror game?",
         [],
         []),
 
@@ -17,11 +17,11 @@ define QUIZZES = {
         ["1", "2", "5", "6", "9", "6 but feels like he's in a million"],
         ["6"]),
 
-    "colour": ("Whats Matthews Favourite colour?",
+    "colour": ("What's Matthew's favourite colour?",
         ["Is it pink…?", "Pink", "Red/Maroon", "Green", "Blue", "Yellow"],
         ["Red/Maroon", "Pink"]),
 
-    "tadc": ("Who is Matthews favourite TADC Character?",
+    "tadc": ("Who is Matthew's favourite TADC character?",
         ["Kinger", "Ragatha", "Jax", "Orbman", "Pomni"],
         ["Kinger"]),
 }
@@ -33,8 +33,8 @@ define QUIZ_JOKES = {
 
 ## Said after the 1st to 5th wrong answer. The 6th is game over.
 define QUIZ_WRONG = [
-    "was that a missclick? Try again",
-    "haha okay youre funny",
+    "was that a misclick? Try again",
+    "haha okay, you're funny",
     "Do you even know this guy?",
     "Are you brain dead?",
     "this is your last chance",
@@ -117,12 +117,12 @@ screen fake_friend():
         spacing 50
         text "You have been labeled as" xalign 0.5
         text "FAKE FRIEND" size 150 color "#ff2020" bold True xalign 0.5
-        text "You have been exterminated by the Mateo Rojas Fanclub…I’d be more careful with your answers next time." italic True xalign 0.5
+        text "You have been exterminated by the Mateo Rojas Fanclub… I'd be more careful with your answers next time." italic True xalign 0.5
         text "Retry or Quit?" xalign 0.5
         hbox:
             xalign 0.5
             spacing 60
-            textbutton "Retry" action Return("retry") xminimum 300 yalign 0.5
+            use art_button("retry", _("Retry"), Return("retry"))
             use art_button("quit", _("Quit"), Return("quit"))
 
 style quiz_frame:

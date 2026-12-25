@@ -12,7 +12,7 @@
 ##
 ## The _() surrounding the string marks it as eligible for translation.
 
-define config.name = _("The Game")
+define config.name = _("A MattyTD Christmas")
 
 
 ## Determines if the title given above is shown on the main menu screen. Set
@@ -38,7 +38,7 @@ A Christmas present for Matthew.
 ## distribution. This must be ASCII-only, and must not contain spaces, colons,
 ## or semicolons.
 
-define build.name = "TheGame"
+define build.name = "AMattyTDChristmas"
 
 
 ## Sounds and music ############################################################
@@ -47,8 +47,10 @@ define build.name = "TheGame"
 ## to the player by default. Setting one of these to False will hide the
 ## appropriate mixer.
 
-define config.has_sound = True
-define config.has_music = True
+## The music and sound sliders appear once there are files for them in game/audio.
+define config.has_sound = has_audio("sfx_")
+define config.has_music = has_audio("music_")
+## The voice slider also sets how loud self-voicing is.
 define config.has_voice = True
 
 

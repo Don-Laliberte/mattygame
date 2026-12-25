@@ -17,7 +17,7 @@ testsuite global:
             click "Sleepwalker"
             pause until eval (renpy.substitute(_last_say_what or "") == QUIZ_WRONG[quiz_misses - 1]) timeout 5.0
             advance until screen "quiz" timeout 10.0
-        click "Spider man"
+        click "Spider Man"
         pause until eval (renpy.substitute(_last_say_what or "") == QUIZ_RIGHT[misses]) timeout 5.0
         advance until "WELL ANYWAY" timeout 10.0
 
@@ -33,6 +33,9 @@ testsuite global:
         pause until screen "fake_friend" timeout 5.0
         pause 1.0
         screenshot "30_fake_friend"
+        move "Retry"
+        pause 0.5
+        screenshot "31_retry_hover"
         click "Retry"
         pause until screen "quiz" timeout 5.0
         assert eval (quiz_misses == 0)
@@ -84,7 +87,7 @@ testsuite global:
         advance until screen "quiz" timeout 30.0
         pause 1.0
         screenshot "03_quiz_hero"
-        click "Spider man"
+        click "Spider Man"
         advance until "AND he did that" timeout 30.0
         pause 1.0
         screenshot "04_lustful_sigh"
@@ -135,7 +138,7 @@ testsuite global:
         advance until "Are you alright" timeout 30.0
         pause 1.0
         screenshot "10_spiderman"
-        advance until "where is Matthew" timeout 30.0
+        advance until "Where is Matthew" timeout 30.0
         pause 1.0
         screenshot "11_entrance"
         advance until eval (_last_say_what and "TO BE CONTINUED" in _last_say_what) timeout 30.0
@@ -160,3 +163,16 @@ testsuite global:
         parameter n = list(range(5))
         click "Play"
         pause until not screen "main_menu" timeout 4.0
+
+    ## Hovering a drawn button must never make it vanish.
+    testcase hover_play:
+        move "Play"
+        pause 1.0
+        screenshot "00b_play_hover"
+        click "Preferences"
+        pause until screen "preferences" timeout 5.0
+        move "Return"
+        pause 0.5
+        screenshot "21_main_menu_preferences"
+        click "Return"
+        pause until not screen "preferences" timeout 5.0

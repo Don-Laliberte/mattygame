@@ -1,4 +1,4 @@
-# The Game
+# A MattyTD Christmas
 
 A Ren'Py visual novel. Christmas present for Matthew. Follows "The GAME V2.md".
 
@@ -33,4 +33,4 @@ To swap someone, `hide` them first. Don is only the portrait beside his lines.
     ./renpy.sh ~/projects/mattygame test --overwrite-screenshots
     ./renpy.sh launcher distribute ~/projects/mattygame --package pc --destination ~/projects/mattygame/dist
 
-The zip in `dist/` runs on Windows: unzip it, then open `TheGame.exe`.
+The zip in `dist/` runs on Windows: unzip it, then open `AMattyTDChristmas.exe`.

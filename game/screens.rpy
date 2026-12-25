@@ -293,7 +293,11 @@ screen navigation():
         style_prefix "navigation"
 
         xpos 36
-        yalign 0.5
+        ## The in-game menu has more buttons, so it starts right below the title.
+        if main_menu:
+            yalign 0.5
+        else:
+            ypos 135
 
         spacing gui.navigation_spacing
 
@@ -306,14 +310,14 @@ screen navigation():
         use art_button("load", _("Load"), ShowMenu("load"))
 
         if not main_menu:
-            textbutton _("History") action ShowMenu("history") xoffset 24 top_padding 10 bottom_padding 17
+            use art_button("history", _("History"), ShowMenu("history"))
 
         use art_button("preferences", _("Preferences"), ShowMenu("preferences"))
 
         if main_menu:
             use art_button("about", _("About"), ShowMenu("about"))
         else:
-            textbutton _("Main Menu") action MainMenu() xoffset 24 top_padding 10 bottom_padding 17
+            use art_button("main_menu", _("Main Menu"), MainMenu())
 
         use art_button("help", _("Help"), ShowMenu("help"))
 
@@ -475,10 +479,13 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
 
     use navigation
 
-    textbutton _("Return"):
-        style "return_button"
-
-        action Return()
+    ## In the game, Resume already does this.
+    if main_menu:
+        vbox:
+            xpos 36
+            yalign 1.0
+            yoffset -45
+            use art_button("return", _("Return"), Return())
 
     label title
 
@@ -496,8 +503,6 @@ style game_menu_scrollbar is gui_vscrollbar
 style game_menu_label is gui_label
 style game_menu_label_text is gui_label_text
 
-style return_button is navigation_button
-style return_button_text is navigation_button_text
 
 style game_menu_outer_frame:
     bottom_padding 45
@@ -531,11 +536,6 @@ style game_menu_label_text:
     size 75
     color gui.accent_color
     yalign 0.5
-
-style return_button:
-    xpos gui.navigation_xpos
-    yalign 1.0
-    yoffset -45
 
 
 ## About screen ################################################################
@@ -795,7 +795,7 @@ screen preferences():
 
 
                     if config.has_voice:
-                        label _("Voice Volume")
+                        label _("Self-Voicing Volume")
 
                         hbox:
                             bar value Preference("voice volume")
