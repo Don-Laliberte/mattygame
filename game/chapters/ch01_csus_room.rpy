@@ -58,6 +58,4 @@ label ch01_csus_room:
 
     show jaya neutral
     "Don was so enraptured by the thrilling tales of Spider Man's recent achievements that he completely forgot about his lustful urges."
-    duku "Hey! Did you guys see what Spider Man did the other day?"
-    don "We were actually just talking about that."
     return
