@@ -1,0 +1,37 @@
+## EDIT ME: the chat on the curb before the voice is filler.
+label ch05_curb:
+    $ music(None)
+    scene black with fade
+    centered "{size=60}A blank amount of time passes{/size}"
+
+    scene bg rec outside night with fade
+    ## No transition here: they appear together with the text box they stand on.
+    show jaya neutral at stage_left
+    show xanna neutral at stage_right
+    "Night has fallen. Don sits on the curb outside the Wreck Room with Jaya and Xanna."
+    show jaya concerned
+    jaya "So… Professor Fraud is a cyborg."
+    show jaya skeptic
+    show xanna talk
+    xanna "And he came through the CEILING. Over an assignment."
+    show xanna neutral
+    don "And then Spider Man saved me…"
+    unknown "Hey."
+    show xanna concerned
+    xanna "Oh my God."
+    show jaya concerned
+    jaya "Holy s***."
+
+    window hide
+    scene don closeup with fade
+    pause 1.5
+    scene spiderman portrait with fade
+    "Spider Man reaches out his hand."
+    spiderman "Are you okay?"
+
+    $ music("rizz")
+    window hide
+    scene spiderman rizz with dissolve
+    ## Stays up until the player clicks.
+    pause
+    return

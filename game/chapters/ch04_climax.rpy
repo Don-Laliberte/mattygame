@@ -25,11 +25,15 @@ label ch04_climax:
     don "AAHHHH I'M SORRY!!!"
 
     scene black with dissolve
-    "Don shuts his eyes and braces for impact, but is instead met with groaning, and opens his eyes to be greeted with a fat ass in his face, a fat ass that is all too familiar…"
-    scene spiderman rescue with dissolve
+    "Don shuts his eyes, ready to accept his fate."
+    unknown "Run away, I got this!"
+    scene spiderman ass with dissolve
+    "He opens his eyes to be greeted with a fat ass in his face, a fat ass that is all too familiar…"
     spiderman "Are you alright?"
-    don "I… yes I am. Ma-"
-    don_think "That scent… it's unmistakable…"
+    scene don closeup with dissolve
+    don_closeup "I… yes I am. Ma-"
+    don_closeup_think "That scent… it's unmistakable…"
+    scene spiderman ass with dissolve
     spiderman "Great! I'm gonna need you to get to safety while I fight off this evil Prof. I can't keep holding this here for long!"
     don "o-okay!"
 

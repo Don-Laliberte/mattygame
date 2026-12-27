@@ -1,7 +1,7 @@
 label ch01_csus_room:
-    scene don closeup with fade
+    scene black
     $ music("campus")
-    don_closeup "Augh- my neck hurts."
+    don "Augh- my neck hurts."
     scene bg don room with dissolve
     "Don wakes up at around 10am, involuntarily…"
     scene bg don bathroom with dissolve

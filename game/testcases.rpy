@@ -143,16 +143,34 @@ testsuite global:
         pause 2.0
         assert eval (renpy.music.get_playing() == scene_track("fight"))
         screenshot "09_cyborg"
+        advance until "Run away, I got this" timeout 30.0
+        pause 1.0
+        screenshot "09b_blink"
         advance until "Are you alright" timeout 30.0
         pause 1.0
         screenshot "10_spiderman"
+        advance until "yes I am" timeout 5.0
+        pause 1.0
+        screenshot "10b_don_looks_up"
         advance until "Where is Matthew" timeout 30.0
         pause 1.0
         screenshot "11_entrance"
         advance until "still don't see Matthew" timeout 30.0
         pause 2.0
         assert eval (renpy.music.get_playing() is None)
-        advance until eval (_last_say_what and "TO BE CONTINUED" in _last_say_what) timeout 30.0
+        advance until eval (_last_say_what and "blank amount of time" in _last_say_what) timeout 30.0
+        pause 1.0
+        screenshot "11b_time_passes"
+        advance until "Holy s" timeout 30.0
+        pause 1.0
+        screenshot "11c_curb"
+        advance until "Are you okay" timeout 30.0
+        pause 1.0
+        screenshot "11d_portrait"
+        advance until eval (renpy.showing("spiderman rizz")) timeout 10.0
+        pause 2.0
+        assert eval (renpy.music.get_playing() == scene_track("rizz"))
+        screenshot "11e_rizz"
         advance until eval (_last_say_what and "Starring" in _last_say_what) timeout 30.0
         pause 1.0
         assert eval (renpy.music.get_playing() == scene_track("credits"))
@@ -161,6 +179,8 @@ testsuite global:
         pause 1.0
         screenshot "12b_music_credits"
         advance until eval (_last_say_what and "Merry Christmas" in _last_say_what) timeout 30.0
+        pause 1.0
+        screenshot "13_message"
         advance until screen "main_menu" timeout 30.0
 
     ## The opening message fades in, then the main menu appears.

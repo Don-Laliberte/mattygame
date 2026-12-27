@@ -17,15 +17,15 @@ One sprite per side, standing on the text box: `show jaya talk at stage_left`, `
 To swap someone, `hide` them first. Don is only the portrait beside his lines.
 
 ## Add a chapter
-1. Create `game/chapters/ch05_name.rpy`:
+1. Create `game/chapters/ch06_name.rpy`:
 
-       label ch05_name:
+       label ch06_name:
            scene bg rec booth with fade
            xanna "New line."
            call pop_quiz("hero")
            return
 
-2. In `game/script.rpy`, add `call ch05_name` under "New chapters go here".
+2. In `game/script.rpy`, add `call ch06_name` under "New chapters go here".
 
 ## Test and build
     cd ~/tools/renpy-8.6.2-sdk

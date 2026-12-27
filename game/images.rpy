@@ -14,6 +14,7 @@ define -20 scene_music = {
     "class": "baby_bear",
     "wreckroom": "look_on_the_bright_side",
     "fight": "gaming_fight",
+    "rizz": "dirty_sexy_sax",
     "credits": "baby_bear",
 }
 
@@ -145,7 +146,9 @@ image bg class = background(["backgrounds/classroom"], "PROFESSOR FRAUD'S CLASS"
 image bg rec booth = background(["backgrounds/rr_bar"], "WRECK ROOM", "#1b2145")
 image bg rec ceiling = background(["backgrounds/rr_ceiling"], "WRECK ROOM CEILING", "#1b2145", yalign=0.0)
 image fraud attack = background(["backgrounds/rr_ceiling_fraud"], "MONSTROUS PROFESSOR FRAUD", "#2f7a45", yalign=0.0)
-image spiderman rescue = background(["backgrounds/rr_spiderman"], "SPIDER MAN", "#8a1030", yalign=0.0)
+image spiderman ass = background(["backgrounds/rr_spiderman_ass"], "SPIDER MAN", "#8a1030", yalign=0.0)
+image spiderman portrait = background(["backgrounds/rr_spiderman_portrait"], "SPIDER MAN", "#8a1030", yalign=0.0)
+image spiderman rizz = background(["backgrounds/rr_spiderman_rizz"], "SPIDER MAN", "#8a1030", yalign=0.0)
 ## Scaled so his face fits above the text box; the navy matches the drawing.
 image don closeup = Fixed(
     Solid("#041241"),
@@ -153,6 +156,13 @@ image don closeup = Fixed(
     xysize=(1920, 1080))
 ## The left side of rr_front, because someone is posing on the right.
 image bg rec front = background(["backgrounds/rr_front_cropped"], "WRECK ROOM ENTRANCE", "#1b2145")
+## The curb at night. Until there is a rr_outside_night picture, this is the
+## entrance darkened to look like night.
+init python:
+    if find_art("backgrounds/rr_outside_night"):
+        renpy.image("bg rec outside night", background(["backgrounds/rr_outside_night"], "OUTSIDE THE WRECK ROOM", "#0a1030"))
+    else:
+        renpy.image("bg rec outside night", Transform(background(["backgrounds/rr_front_cropped"], "OUTSIDE THE WRECK ROOM", "#1b2145"), blur=6, matrixcolor=TintMatrix("#4a5590")))
 
 ## Matthew
 image matthew talk = matty("matty_talk_direct")

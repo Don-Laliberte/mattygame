@@ -7,6 +7,7 @@ Art lives in `game/images/`, using the artist's own file names. To update a draw
 
 | File | What it shows | Until then the game uses |
 |---|---|---|
+| `backgrounds/rr_outside_night` | The curb outside the Wreck Room at night | `rr_front_cropped`, darkened and blurred |
 | `buttons/play_fancy` | Hover version of Play | Assembled from the other buttons |
 | `buttons/retry`, `history`, `main_menu`, `return` (and `_fancy`) | Buttons | Assembled from the other buttons |
 
@@ -16,7 +17,7 @@ Backgrounds: landscape, ideally 1920x1080. Other shapes get their edges cropped.
 
 `rr_front_cropped` is the left side of `rr_front`, because someone is posing on the right.
 `outside_csus2` and `library` have strangers' faces blurred. Blur them again if you replace the photos.
-`rr_bar_sat` and `rr_spidermans_ass` are not used.
+`rr_bar_sat` is not used.
 
 ## Music
 Tracks are `game/audio/music_<track>`. `.ogg`, `.opus`, `.mp3`, `.flac` and `.wav` work.
@@ -26,7 +27,7 @@ Tracks are `game/audio/music_<track>`. `.ogg`, `.opus`, `.mp3`, `.flac` and `.wa
 |---|---|---|
 | [Fairy Lights (Troubadour)](https://opengameart.org/content/fairy-lights-troubadour) | Title | glitchart, troubadour, CC0 |
 | [Baby Bear](https://opengameart.org/content/baby-bear) | Campus, class, credits | congusbongus, CC BY 4.0 |
-| [Dirty Sexy Sax](https://opengameart.org/content/dirty-sexy-sax) | Romance | 3xBlast, CC BY-SA 3.0 |
+| [Dirty Sexy Sax](https://opengameart.org/content/dirty-sexy-sax) | Romance, Spider Man at the end | 3xBlast, CC BY-SA 3.0 |
 | [Look on the Bright Side](https://opengameart.org/content/look-on-the-bright-side) | Wreck Room | Purrple Cat, CC BY 4.0 |
 | [Gaming Fight](https://opengameart.org/content/gaming-fight-combat-boss-loop) | Fight | CHAKRA (MELORAW), CC BY 4.0 |
 
