@@ -129,9 +129,15 @@ testsuite global:
         assert eval (quiz_misses == 0)
         click "Red/Maroon"
         pause until eval (renpy.substitute(_last_say_what or "") == QUIZ_RIGHT[0]) timeout 5.0
+        advance until "strange group of people" timeout 30.0
+        pause 1.0
+        screenshot "07b2_matthew_work"
         advance until "Anyone who is a friend" timeout 30.0
         pause 1.0
         screenshot "07c_xanna"
+        advance until "sip of you" timeout 30.0
+        pause 1.0
+        screenshot "07d_matthew_listens"
         advance until "Matthew stares at Don" timeout 30.0
         pause 2.0
         assert eval (renpy.music.get_playing() == scene_track("wreckroom"))

@@ -169,6 +169,10 @@ image matthew talk = matty("matty_talk_direct")
 image matthew away = matty("matty_talk_indirect")
 image matthew blush = matty("matty_blush")
 image matthew blushtalk = matty("matty_blush_talk")
+## In his work shirt, for the Wreck Room
+image matthew work = matty("rr_matty")
+image matthew worktalk = matty("rr_matty_talk")
+image matthew worksurprised = matty("rr_matty_surprised")
 
 ## Xanna
 image xanna neutral = xanna_art("default")

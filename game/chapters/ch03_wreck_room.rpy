@@ -19,7 +19,7 @@ label ch03_wreck_room:
     $ music("wreckroom")
     ## One sprite per side: Matthew and Xanna take turns on the right.
     hide xanna
-    show matthew talk at stage_right
+    show matthew worktalk at stage_right
     with dissolve
     matthew "This is such a strange group of people."
     hide matthew
@@ -31,11 +31,12 @@ label ch03_wreck_room:
     jaya "OOOOOOOO DON'T HURT 'EM, XANNA"
     show jaya neutral
     hide xanna
-    show matthew away at stage_right
+    show matthew worktalk at stage_right
     with dissolve
     matthew "Haha, alright, well, can I start you guys off with any drinks?"
+    show matthew work
     don "How about a sip of you, you tall glass of water *wink*"
-    show matthew talk
+    show matthew worksurprised
     show jaya oopsie
     "Matthew stares at Don for a moment with his mouth open as if about to say something and then turns to Jaya and Xanna, awaiting their orders."
 
