@@ -38,5 +38,5 @@ label ch05_curb:
     ## A slow fade; the music keeps playing until the credits.
     scene black with Dissolve(2.0)
     centered "You feel an impulse and suddenly you and Spider Man start making out and live happily ever after."
-    centered "and although it wasnt said, he knows that spiderman  is really the one he loves the most...his fated mate. (his scent gives it away, but no one else notices)."
+    centered "and although it wasn't said, he knows that Spider Man is really the one he loves the most...his fated mate. (his scent gives it away, but no one else notices)."
     return
