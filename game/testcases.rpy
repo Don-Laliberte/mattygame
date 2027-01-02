@@ -152,20 +152,31 @@ testsuite global:
         advance until "stronger than the auto-cocks" timeout 30.0
         pause 1.0
         screenshot "09b_blink"
-        advance until eval (renpy.showing("spiderman ass")) timeout 10.0
+        advance until eval (renpy.showing("spiderman_ass_glory")) timeout 10.0
         pause 1.5
         assert eval (renpy.music.get_playing() is None)
         assert eval (not renpy.get_screen("say"))
+        assert eval (not renpy.showing("matthew twerk"))
         screenshot "09c_awkward_silence"
+        pause 5.0
+        screenshot "09c2_ass_pan"
+        advance until "fat ass that is all too familiar" timeout 30.0
+        pause 1.0
+        assert eval (not renpy.showing("matthew twerk"))
+        screenshot "09c4_ass_dialog"
         advance until "Are you alright" timeout 30.0
         pause 1.5
-        assert eval (renpy.music.get_playing() == scene_track("fight"))
+        assert eval (renpy.showing("matthew twerk"))
+        assert eval (renpy.music.get_playing() is None)
+        assert eval (renpy.music.get_playing("_movie_1") is not None)
         screenshot "10_spiderman"
         advance until "yes I am" timeout 5.0
         pause 1.0
         screenshot "10b_don_answers"
         advance until "Where is Matthew" timeout 30.0
         pause 1.0
+        assert eval (not renpy.showing("matthew twerk"))
+        assert eval (renpy.music.get_playing() == scene_track("fight"))
         screenshot "11_entrance"
         advance until "still don't see Matthew" timeout 30.0
         pause 2.0

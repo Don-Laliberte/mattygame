@@ -147,8 +147,41 @@ image bg rec booth = background(["backgrounds/rr_bar"], "WRECK ROOM", "#1b2145")
 image bg rec ceiling = background(["backgrounds/rr_ceiling"], "WRECK ROOM CEILING", "#1b2145", yalign=0.0)
 image fraud attack = background(["backgrounds/rr_ceiling_fraud"], "MONSTROUS PROFESSOR FRAUD", "#2f7a45", yalign=0.0)
 image spiderman ass = background(["backgrounds/rr_spiderman_ass"], "SPIDER MAN", "#8a1030", yalign=0.0)
+## Full drawing, not the screen crop, so the pan can reach the lower shading.
+image spiderman_ass_glory = "images/backgrounds/rr_spiderman_ass.png"
+## Larger square insert, circle-masked and vignetted so it floats over the scene.
+image matthew twerk = Fixed(
+    AlphaMask(
+        Movie(channel="movie", play="videos/matthew_twerking.webm", loop=False, size=(360, 360), image=Null()),
+        Transform("images/masks/twerk_circle.png", xysize=(360, 360)),
+    ),
+    Transform("images/masks/twerk_vignette.png", xysize=(360, 360)),
+    xysize=(360, 360),
+)
 image spiderman portrait = background(["backgrounds/rr_spiderman_portrait"], "SPIDER MAN", "#8a1030", yalign=0.0)
 image spiderman rizz = background(["backgrounds/rr_spiderman_rizz"], "SPIDER MAN", "#8a1030", yalign=0.0)
+
+## Zoom in on the rescue shot, then sweep left to right across the lower
+## drawing so the whole ass, including the bottom shading, crosses the frame.
+transform ass_glory_pan:
+    subpixel True
+    zoom 0.95
+    xalign 0.0
+    yalign 0.0
+    ease 2.0 zoom 1.30 yalign 0.78
+    ease 7.2 xalign 1.0
+    ease 1.4 yalign 1.0
+    pause 1.4
+
+## Floating insert in the top-right, clear of the text box.
+## About 22% opacity so the circle reads as a ghost over the scene.
+transform twerk_pip:
+    alpha 0.22
+    xanchor 1.0
+    xpos 0.98
+    yanchor 0.0
+    ypos 0.03
+
 ## Scaled so his face fits above the text box; the navy matches the drawing.
 image don closeup = Fixed(
     Solid("#041241"),

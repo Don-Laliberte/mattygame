@@ -27,20 +27,25 @@ label ch04_climax:
     scene black with dissolve
     "Don shuts his eyes, ready to accept his fate."
     unknown "This is stronger than the auto-cocks I faced earlier!"
-    ## An awkward silence: no music and no text box for a moment.
+    ## An awkward silence: no music and no text box while the camera pans.
     window hide
     $ music(None)
+    scene black
+    show spiderman_ass_glory at ass_glory_pan with dissolve
+    pause 12.2
     scene spiderman ass with dissolve
-    pause 2.5
     window auto
     "He opens his eyes to be greeted with a fat ass in his face, a fat ass that is all too familiar…"
-    $ music("fight")
+    ## Joke insert is its own beat: once, with the clip's audio.
+    show matthew twerk at twerk_pip
     spiderman "Are you alright?"
     don "I… yes I am. Ma-"
     don_think "That scent… it's unmistakable…"
     spiderman "Great! I'm gonna need you to get to safety while I fight off this evil Prof. I can't keep holding this here for long!"
     don "o-okay!"
 
+    hide matthew twerk
+    $ music("fight")
     scene bg rec front with fade
     "Don runs to find safety behind the booth where he was seated and makes his way to the entrance of the Wreck Room. There he is met with Xanna and Jaya."
     show jaya concerned at stage_left
