@@ -3,7 +3,7 @@
 
 image opening_1 = Text("This game was made by Don and Jaya out of love for a special friend <3", style="opening_text")
 image opening_2 = Text("We really hope he enjoys what we've put together and has a happy holiday!", style="opening_text")
-image opening_3 = Text("Love ya - Don :3", style="opening_text", color="#ff7ade", size=58)
+image opening_3 = Text("Love, Jaya and Don :3", style="opening_text", color="#ff7ade", size=58)
 
 style opening_text:
     size 50
