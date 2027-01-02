@@ -34,4 +34,7 @@ label ch05_curb:
     scene spiderman rizz with dissolve
     ## Stays up until the player clicks.
     pause
+    ## A slow fade; the music keeps playing until the credits.
+    scene black with Dissolve(2.0)
+    centered "You feel an impulse and suddenly you and Spider Man start making out and live happily ever after."
     return

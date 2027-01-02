@@ -149,15 +149,21 @@ testsuite global:
         pause 2.0
         assert eval (renpy.music.get_playing() == scene_track("fight"))
         screenshot "09_cyborg"
-        advance until "Run away, I got this" timeout 30.0
+        advance until "stronger than the auto-cocks" timeout 30.0
         pause 1.0
         screenshot "09b_blink"
+        advance until eval (renpy.showing("spiderman ass")) timeout 10.0
+        pause 1.5
+        assert eval (renpy.music.get_playing() is None)
+        assert eval (not renpy.get_screen("say"))
+        screenshot "09c_awkward_silence"
         advance until "Are you alright" timeout 30.0
-        pause 1.0
+        pause 1.5
+        assert eval (renpy.music.get_playing() == scene_track("fight"))
         screenshot "10_spiderman"
         advance until "yes I am" timeout 5.0
         pause 1.0
-        screenshot "10b_don_looks_up"
+        screenshot "10b_don_answers"
         advance until "Where is Matthew" timeout 30.0
         pause 1.0
         screenshot "11_entrance"
@@ -170,6 +176,9 @@ testsuite global:
         advance until "Holy s" timeout 30.0
         pause 1.0
         screenshot "11c_curb"
+        advance until eval (renpy.showing("don closeup")) timeout 10.0
+        pause 1.0
+        screenshot "11c2_don_looks_up"
         advance until "Are you okay" timeout 30.0
         pause 1.0
         screenshot "11d_portrait"
@@ -177,6 +186,11 @@ testsuite global:
         pause 2.0
         assert eval (renpy.music.get_playing() == scene_track("rizz"))
         screenshot "11e_rizz"
+        advance until eval (_last_say_what and "happily ever after" in _last_say_what) timeout 10.0
+        pause 1.0
+        assert eval (renpy.music.get_playing() == scene_track("rizz"))
+        assert eval (not renpy.showing("spiderman rizz"))
+        screenshot "11f_happily_ever_after"
         advance until eval (_last_say_what and "Starring" in _last_say_what) timeout 30.0
         pause 1.0
         assert eval (renpy.music.get_playing() == scene_track("credits"))

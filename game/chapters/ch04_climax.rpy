@@ -26,14 +26,18 @@ label ch04_climax:
 
     scene black with dissolve
     "Don shuts his eyes, ready to accept his fate."
-    unknown "Run away, I got this!"
+    unknown "This is stronger than the auto-cocks I faced earlier!"
+    ## An awkward silence: no music and no text box for a moment.
+    window hide
+    $ music(None)
     scene spiderman ass with dissolve
+    pause 2.5
+    window auto
     "He opens his eyes to be greeted with a fat ass in his face, a fat ass that is all too familiar…"
+    $ music("fight")
     spiderman "Are you alright?"
-    scene don closeup with dissolve
-    don_closeup "I… yes I am. Ma-"
-    don_closeup_think "That scent… it's unmistakable…"
-    scene spiderman ass with dissolve
+    don "I… yes I am. Ma-"
+    don_think "That scent… it's unmistakable…"
     spiderman "Great! I'm gonna need you to get to safety while I fight off this evil Prof. I can't keep holding this here for long!"
     don "o-okay!"
 
