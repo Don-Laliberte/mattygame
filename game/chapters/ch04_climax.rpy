@@ -11,7 +11,7 @@ label ch04_climax:
     don "Hey, what's that noise?"
     $ sfx("rumble")
     "*Rumble rumble*" with hpunch
-    show jaya concerned
+    show jaya concernedtalk
     show xanna concerned
     jaya "Yeah, what is that-"
 
@@ -49,10 +49,11 @@ label ch04_climax:
     scene bg rec front with fade
     "Don runs to find safety behind the booth where he was seated and makes his way to the entrance of the Wreck Room. There he is met with Xanna and Jaya."
     show jaya concerned at stage_left
-    show xanna concerned at stage_right
+    show xanna concernedtalk at stage_right
     with dissolve
     xanna "{size=-6}{i}(Where is Matthew? He was just at the bar.){/i}{/size}"
-    show xanna neutral
+    show xanna concerned
+    show jaya concernedtalk
     jaya "{size=-6}{i}(Maybe he's still there hiding?){/i}{/size}"
     show jaya skeptic
     don "{size=-6}{i}(Maybe he's making his way out the back door. Come on, let's get outside.){/i}{/size}"
@@ -62,10 +63,10 @@ label ch04_climax:
     centered "{size=60}5 minutes pass{/size}"
     scene bg rec front with fade
     ## No transition here: they appear together with the text box they stand on.
-    show jaya concerned at stage_left
-    show xanna neutral at stage_right
+    show jaya concernedtalk at stage_left
+    show xanna concerned at stage_right
     jaya "I still don't see Matthew."
     show jaya skeptic
-    show xanna concerned
+    show xanna concernedtalk
     xanna "There's no way…"
     return

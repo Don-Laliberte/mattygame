@@ -211,6 +211,7 @@ image matthew worksurprised = matty("rr_matty_surprised")
 image xanna neutral = xanna_art("default")
 image xanna talk = xanna_art("talk")
 image xanna concerned = xanna_art("concerned")
+image xanna concernedtalk = xanna_art("concerned_talk")
 image xanna skeptic = xanna_art("skeptic")
 
 ## Jaya
@@ -219,7 +220,9 @@ image jaya direct = jaya_art("default_direct")
 image jaya talk = jaya_art("talk_direct")
 image jaya sparkle = jaya_art("talk_closedeyes")
 image jaya concerned = jaya_art("concerned")
-image jaya skeptic = jaya_art("skeptic")
+image jaya concernedtalk = jaya_art("concerned_talk")
+## The same drawing works for both moods.
+image jaya skeptic = jaya_art("concerned")
 image jaya oopsie = jaya_art("oopsie")
 
 ## Don's portrait beside his lines

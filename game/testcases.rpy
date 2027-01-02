@@ -184,6 +184,15 @@ testsuite global:
         advance until eval (_last_say_what and "blank amount of time" in _last_say_what) timeout 30.0
         pause 1.0
         screenshot "11b_time_passes"
+        advance until "Night has fallen" timeout 30.0
+        pause 1.0
+        screenshot "11b2_curb_quiet"
+        advance until "through the CEILING" timeout 10.0
+        pause 1.0
+        screenshot "11b3_curb_xanna_talks"
+        advance until "Spider Man saved me" timeout 10.0
+        pause 1.0
+        screenshot "11b4_curb_don_talks"
         advance until "Holy s" timeout 30.0
         pause 1.0
         screenshot "11c_curb"

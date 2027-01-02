@@ -6,20 +6,21 @@ label ch05_curb:
 
     scene bg rec outside night with fade
     ## No transition here: they appear together with the text box they stand on.
-    show jaya neutral at stage_left
-    show xanna neutral at stage_right
+    show jaya concerned at stage_left
+    show xanna concerned at stage_right
     "Night has fallen. Don sits on the curb outside the Wreck Room with Jaya and Xanna."
-    show jaya concerned
+    show jaya concernedtalk
     jaya "So… Professor Fraud is a cyborg."
-    show jaya skeptic
-    show xanna talk
+    show jaya concerned
+    show xanna concernedtalk
     xanna "And he came through the CEILING. Over an assignment."
-    show xanna neutral
+    show xanna concerned
     don "And then Spider Man saved me…"
     unknown "Hey."
-    show xanna concerned
+    show xanna concernedtalk
     xanna "Oh my God."
-    show jaya concerned
+    show xanna concerned
+    show jaya concernedtalk
     jaya "Holy s***."
 
     window hide
